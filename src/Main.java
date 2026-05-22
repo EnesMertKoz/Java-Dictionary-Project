@@ -1,22 +1,18 @@
+
+import java.io.*;
+import java.util.*;
+
 public class Main{
     public static void main(String[] args){
 
         Dictionary myDictionary = new Dictionary();
 
-        myDictionary.addWord(new Word("computer", "bilgisayar", "Noun"));
-        myDictionary.addWord(new Word("code", "kod yazmak", "Verb"));
-        myDictionary.addWord(new Word("smart", "akıllı", "Adjective"));
+
+        System.out.println("--- Sistem Başlatılıyor --- ");
+        myDictionary.loadFromFile();
+
         myDictionary.listAllWords();
 
-        System.out.println("\n--- ARAMA TESTİ ---");
-        String sorgu = "computer";
-        Word bulunan = myDictionary.searchWord(sorgu);
-
-        if(bulunan != null){
-            System.out.println("Kelime bulundu: " + bulunan);
-        } else {
-            System.out.println("'"+ sorgu +"' kelimesi sözlükte yok.");
-        }
     }
 }
 
@@ -52,7 +48,7 @@ class Dictionary{
     private void resize(){
         capacity*=2;
         Word[] newWords = new Word[capacity];
-        for(int i = 0;i<words.length-1;i++){
+        for(int i = 0;i<words.length;i++){
             newWords[i]= words[i];
         }
         words = newWords;
@@ -80,6 +76,36 @@ class Dictionary{
         System.out.println("\n--- SÖZLÜKTEKİ TÜM KELİMELER (" + size + ") ---");
         for (int i = 0; i < size; i++) {
             System.out.println(words[i]);
+        }
+    }
+    public void saveToFile(){
+        try {
+            FileWriter writer = new FileWriter("Sozlük.txt");
+            for (int i = 0; i < size; i++) {
+                writer.write(words[i].getName() + "," + words[i].getMeaning()
+                              + "," + words[i].getWordType() + "\n");
+                writer.close();
+            }
+        }catch (IOException e) {
+            System.out.println("Dosya hatası: " + e.getMessage());
+        }
+    }
+    public void loadFromFile(){
+        try {
+            BufferedReader reader = new BufferedReader(new FileReader("Sözlük.txt"));
+            String line;
+            while((line = reader.readLine()) != null){
+                String[] parts = line.split(",");
+                Word loadedWord = new Word(parts[0], parts[1], parts[2]);
+                addWord(loadedWord);
+
+            }
+            reader.close();
+            System.out.println("=> Tüm kelimeler dosyadan başarıyla yüklendi!");
+
+
+        }catch (IOException e){
+            System.out.println("Dosya hatası: " + e.getMessage());
         }
     }
 }

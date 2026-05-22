@@ -1,0 +1,3 @@
+computer,bilgisayar,Noun
+code,kod yazmak,Verb
+smart,akilli,Adjective
